@@ -1,0 +1,8 @@
+app/models/
+app/dist/
+app/chroma_db/
+app/chromadb/
+__pycache__/
+*.pyc
+.venv/
+.env
