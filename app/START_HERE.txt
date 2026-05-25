@@ -1,0 +1,40 @@
+Local RAG Knowledge Assistant
+=============================
+
+This app has two modes:
+
+1. Full RAG mode
+   A local llama.cpp server is running with a GGUF model. The app retrieves document chunks and sends them to the LLM so it can answer naturally with sources.
+
+2. Retrieval-only evidence mode
+   No local LLM server is available. The app can still find evidence in the indexed documents, but this is not the full RAG chat experience.
+
+First-time setup
+----------------
+1. Put llama-server.exe in this app folder, or install llama.cpp and add llama-server.exe to PATH.
+2. Put a .gguf model file in the models folder.
+3. Double-click setup_llm.bat.
+4. Double-click start_app.bat.
+
+Daily use
+---------
+1. Double-click start_app.bat.
+2. The chat opens in your browser at http://127.0.0.1:7860.
+3. Use the folder selector in the Knowledge Base Initialization panel.
+4. Click Initialize / Re-index Documents.
+5. Ask questions in the chat.
+6. Use Close App in the chat window when finished. Confirm the popup to stop the chat app and the local LLM server.
+
+Initialize / Re-index Documents always clears the previous indexed chunks before rebuilding. If the selected folder has no PDF or .docx files, the knowledge base is left empty and the app shows a warning.
+
+Portable bundle
+---------------
+Double-click bundle_portable.bat to create:
+
+dist\SolarBite_RAG_Portable
+dist\SolarBite_RAG_Portable.zip
+
+Copy the zip file to a new Windows machine, unzip it, then double-click start_app.bat.
+The portable bundle includes its own Python runtime and required Python packages, so the target machine does not need Python or pip installed.
+
+If the chat says the LLM server is not connected, full RAG mode is not ready. Run setup_llm.bat and confirm that llama-server.exe and a .gguf model are configured.

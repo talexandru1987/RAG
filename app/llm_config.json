@@ -1,0 +1,5 @@
+{
+  "base_url": "http://127.0.0.1:8080",
+  "server_exe": "llama.cpp\\llama-server.exe",
+  "model_path": "models\\qwen2.5-3b-instruct-q4_k_m.gguf"
+}
